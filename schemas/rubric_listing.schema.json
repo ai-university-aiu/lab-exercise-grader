@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rubric_listing",
+  "type": "object",
+  "properties": {
+    "rubric_name": {
+      "type": "string"
+    },
+    "competencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "competency_name": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "check_name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "hidden": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "enum": [
+                    "file_exists",
+                    "file_absent",
+                    "file_sha256",
+                    "text_contains",
+                    "text_absent",
+                    "json_value"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "submission",
+                    "results"
+                  ]
+                }
+              },
+              "required": [
+                "check_name",
+                "hidden"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "competency_name",
+          "checks"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "rubric_name",
+    "competencies"
+  ],
+  "additionalProperties": false
+}

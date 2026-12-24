@@ -1,0 +1,37 @@
+7_Demonstration_v2.txt
+
+Repository: lab-exercise-grader - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+These steps were run on 2026-12-24 on the conformance case data_splitting_pass with a key made by OpenSSL.
+
+MAKE KEYS
+
+openssl genpkey -algorithm ed25519 -out private.key
+
+openssl pkey -in private.key -pubout -out public.key
+
+GRADE
+
+lab_exercise_grader grade --submission submission --rubric rubric.json --key private.key --output result.json
+
+Both competencies, data_splitting and evaluation, passed, with exit code 0.
+
+VERIFY
+
+lab_exercise_grader verify --result result.json --public_key public.key --submission submission
+
+The report said verified true, with exit code 0.
+
+TAMPER
+
+Renaming a competency inside a copy of the result gave the problem signature_invalid, with exit code 1.
+
+Changing the accuracy from 0.91 to 0.92 in the submission after grading gave the problem submission_mismatch, with exit code 1.
+
+WHAT IT PROVES AND DOES NOT PROVE
+
+It proves that these files met these checks and that the holder of this key said so.
+
+It does not prove who wrote the files.

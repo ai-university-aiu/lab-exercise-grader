@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rubric",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "rubric_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "competencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "competency_name": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "check_name": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "file_exists",
+                        "file_absent"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "enum": [
+                        "submission",
+                        "results"
+                      ]
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "check_name",
+                    "kind",
+                    "path"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "check_name": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "file_sha256"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "enum": [
+                        "submission",
+                        "results"
+                      ]
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "check_name",
+                    "kind",
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "check_name": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "text_contains",
+                        "text_absent"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "enum": [
+                        "submission",
+                        "results"
+                      ]
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "check_name",
+                    "kind",
+                    "path",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "check_name": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "kind": {
+                      "enum": [
+                        "json_value"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "enum": [
+                        "submission",
+                        "results"
+                      ]
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "pointer": {
+                      "type": "string",
+                      "pattern": "^(/.*)?$"
+                    },
+                    "operator": {
+                      "enum": [
+                        "exists",
+                        "equals",
+                        "at_least",
+                        "at_most"
+                      ]
+                    },
+                    "value": {}
+                  },
+                  "required": [
+                    "check_name",
+                    "kind",
+                    "path",
+                    "pointer",
+                    "operator"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "competency_name",
+          "checks"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "rubric_name",
+    "competencies"
+  ],
+  "additionalProperties": false
+}

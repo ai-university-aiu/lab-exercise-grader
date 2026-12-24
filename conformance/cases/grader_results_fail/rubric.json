@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "rubric_name": "pipeline_exercise",
+  "competencies": [
+    {
+      "competency_name": "packaging",
+      "checks": [
+        {
+          "check_name": "notes_present",
+          "kind": "file_exists",
+          "path": "notes.txt"
+        }
+      ]
+    },
+    {
+      "competency_name": "reproducibility",
+      "checks": [
+        {
+          "check_name": "sandbox_run_passed",
+          "kind": "json_value",
+          "source": "results",
+          "path": "run.json",
+          "pointer": "/passed",
+          "operator": "equals",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

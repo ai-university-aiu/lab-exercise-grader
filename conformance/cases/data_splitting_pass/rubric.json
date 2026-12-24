@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "rubric_name": "data_splitting_exercise",
+  "competencies": [
+    {
+      "competency_name": "data_splitting",
+      "checks": [
+        {
+          "check_name": "split_script_present",
+          "kind": "file_exists",
+          "path": "code/split.py"
+        },
+        {
+          "check_name": "seed_fixed",
+          "kind": "text_contains",
+          "path": "code/split.py",
+          "text": "random_state=42"
+        },
+        {
+          "check_name": "no_test_fitting",
+          "kind": "text_absent",
+          "path": "code/split.py",
+          "text": "fit(test",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "competency_name": "evaluation",
+      "checks": [
+        {
+          "check_name": "accuracy_high_enough",
+          "kind": "json_value",
+          "path": "report.json",
+          "pointer": "/metrics/accuracy",
+          "operator": "at_least",
+          "value": 0.8
+        },
+        {
+          "check_name": "no_saved_password",
+          "kind": "file_absent",
+          "path": "password.txt"
+        }
+      ]
+    }
+  ]
+}

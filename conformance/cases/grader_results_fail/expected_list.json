@@ -1,0 +1,1 @@
+{"competencies":[{"checks":[{"check_name":"notes_present","hidden":false,"kind":"file_exists","path":"notes.txt","source":"submission"}],"competency_name":"packaging"},{"checks":[{"check_name":"sandbox_run_passed","hidden":false,"kind":"json_value","path":"run.json","source":"results"}],"competency_name":"reproducibility"}],"rubric_name":"pipeline_exercise"}

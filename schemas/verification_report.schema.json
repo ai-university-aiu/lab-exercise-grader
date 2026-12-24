@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "verification_report",
+  "type": "object",
+  "properties": {
+    "verified": {
+      "type": "boolean"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "signer_mismatch",
+          "signature_invalid",
+          "summary_inconsistent",
+          "submission_mismatch",
+          "rubric_mismatch",
+          "results_mismatch"
+        ]
+      }
+    },
+    "signer_key_fingerprint": {
+      "type": "string"
+    },
+    "trusted_key_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "competencies_passed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      }
+    },
+    "competencies_failed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      }
+    }
+  },
+  "required": [
+    "verified",
+    "passed",
+    "problems",
+    "signer_key_fingerprint",
+    "trusted_key_fingerprint",
+    "competencies_passed",
+    "competencies_failed"
+  ],
+  "additionalProperties": false
+}
