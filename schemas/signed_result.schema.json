@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "signed_result",
+  "type": "object",
+  "properties": {
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "tool_name": {
+          "const": "lab_exercise_grader"
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "rubric_name": {
+          "type": "string"
+        },
+        "rubric_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "submission_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "submission_file_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "results_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "competencies_passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "competencies_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "competencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "competency_name": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "check_name": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$"
+                    },
+                    "hidden": {
+                      "type": "boolean"
+                    },
+                    "passed": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "enum": [
+                        "submission",
+                        "results"
+                      ]
+                    },
+                    "kind": {
+                      "enum": [
+                        "file_exists",
+                        "file_absent",
+                        "file_sha256",
+                        "text_contains",
+                        "text_absent",
+                        "json_value"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "check_name",
+                    "hidden",
+                    "passed",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "competency_name",
+              "passed",
+              "checks"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "tool_name",
+        "tool_version",
+        "rubric_name",
+        "rubric_sha256",
+        "submission_sha256",
+        "submission_file_count",
+        "results_sha256",
+        "passed",
+        "competencies_passed",
+        "competencies_failed",
+        "competencies"
+      ],
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "public_key_hex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "key_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signature_hex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128}$"
+        }
+      },
+      "required": [
+        "algorithm",
+        "public_key_hex",
+        "key_fingerprint",
+        "signature_hex"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "result",
+    "signature"
+  ],
+  "additionalProperties": false
+}

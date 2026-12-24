@@ -1,0 +1,123 @@
+3_Pseudocode_v2.txt
+
+Repository: lab-exercise-grader - Version 2 - 2026-12-24
+
+PSEUDOCODE
+
+This document gives the algorithms in English Readable Code (ERC), a formal way of writing logic as structured English sentences.
+
+It is stand-alone, so it carries no Purpose clauses and no programming-language code.
+
+THE DISPATCHER
+
+Define a function called command_line_execute with parameters arguments and storage that performs the following operations:
+
+If the arguments are not understood, then return exit code two to the calling function.
+
+If the command is grade, then call the function command_line_grade, else if the command is verify, then call the function command_line_verify, and otherwise call the function command_line_list.
+
+Return the exit code of that function, or the exit code of its error, to the calling function.
+
+End the function definition.
+
+GRADING
+
+Define a function called command_line_grade with parameters settings and storage that performs the following operations:
+
+Call the function rubric_parse with the bytes of the rubric and store the result in rubric.
+
+Call the function signing_read_private_key with the bytes of the key and store the result in private_key.
+
+If the key or the output lies inside the submission or results location, or the rubric lies inside the submission, or the results and submission locations contain each other, or the output is the key or the rubric, then return a configuration error to the calling function.
+
+If rubric names the results source and no results location was given, then return a configuration error to the calling function.
+
+Call the function submission_snapshot with the submission location and store the result in submission.
+
+If a results location was given, then call the function submission_snapshot with it and store the result in results.
+
+Call the function grading_evaluate with rubric, submission and results and store the result in result.
+
+Call the function signing_sign with result and private_key and store the result in signed.
+
+Write signed to the output location.
+
+Return zero if result passed and one otherwise.
+
+End the function definition.
+
+SNAPSHOT AND CONTENT HASH
+
+Define a function called submission_snapshot with parameters storage and location that performs the following operations:
+
+Ask storage for the list of files under location, refusing any link and any name that is not readable text, where a cloud location with nothing below it that is itself one object counts as a single file.
+
+If there are no files or more than the file limit, then return an unreadable input error to the calling function.
+
+For each file in sorted order of relative path, do the following: read it with the file limit, add its length to total, refuse if total exceeds the total limit, and keep its bytes and its SHA-256 code.
+
+Set content_hash to the SHA-256 code of the canonical JSON list of pairs of relative path and file code.
+
+Return the files and content_hash to the calling function.
+
+End the function definition.
+
+EVALUATING
+
+Define a function called grading_evaluate with parameters rubric, submission and results that performs the following operations:
+
+For each competency in rubric, evaluate every check, and mark the competency passed only if every check passed.
+
+For each check, take the file from submission or results as its source says, and apply the test of its kind.
+
+If the check is hidden, then record only its name, its hidden flag, its source and its outcome.
+
+Set passed to true only if every competency passed.
+
+Return the result record to the calling function.
+
+End the function definition.
+
+VERIFYING
+
+Define a function called command_line_verify with parameters settings and storage that performs the following operations:
+
+Read the result file with its limit, refusing repeated keys, unknown outer fields and missing fields with a schema error.
+
+Call the function signing_read_public_key with the bytes of the public key and store the result in trusted_key.
+
+If the key written in the result differs from trusted_key, then add the problem signer_mismatch.
+
+If the signature does not match the signed bytes under trusted_key, then add the problem signature_invalid.
+
+If the summary counts or the overall outcome contradict the check outcomes, then add the problem summary_inconsistent.
+
+For each of submission, rubric and results that was given, compute its hash again, and add a mismatch problem if it differs.
+
+Print the verification report.
+
+If there is any problem or the result did not pass, then return one, and otherwise return zero.
+
+End the function definition.
+
+LISTING
+
+Define a function called command_line_list with parameters settings and storage that performs the following operations:
+
+Call the function rubric_parse with the bytes of the rubric.
+
+Print every competency and check, giving only name and hidden flag for hidden checks.
+
+Return zero.
+
+End the function definition.
+
+PLANNED TESTS
+
+• London School tests replace storage with a recording fake, to show that nothing is written after a refusal and that each file is read once.
+
+• Chicago School tests use real files, real keys and real signatures.
+
+• Property tests change random bytes and expect failure.
+
+• Conformance cases compare exact output bytes.

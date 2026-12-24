@@ -1,0 +1,69 @@
+6_Completion_v2.txt
+
+Repository: lab-exercise-grader - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built and tested on one Linux computer.
+
+MEASURED RESULTS
+
+• Default build: 26 tests run and 26 pass.
+
+• All features with EMULATOR_TESTS=1: 32 tests run and 32 pass.
+
+• Without EMULATOR_TESTS=1 the three emulator round trips print that they were skipped.
+
+• The lint tool clippy reports no warnings, with all targets, with and without all features.
+
+• A comment check found no code line without a Purpose comment among 1,096 code lines of source and tests.
+
+• Release builds succeed with and without the feature cloud_storage.
+
+• One timing: a generated submission of 1,000 files of 100,000 bytes each was graded in 0.70 seconds using 104,588 kibibytes of memory at peak.
+
+• The submission hash, the rubric hash and the signature of the conformance cases were checked independently with Python and OpenSSL.
+
+TEST-FIRST RECORD
+
+The command tests (16 Chicago School, 4 London School, 2 property) and the cloud and emulator tests were seen failing against empty stand-ins before the code was written.
+
+The schema and conformance tests were seen failing before the schemas and cases existed.
+
+The conformance expected files were recorded from the program's own output and then checked independently.
+
+PLATFORM COVERAGE
+
+• Local files: tested.
+
+• Amazon Simple Storage Service: tested against the emulator moto only, never a real cloud.
+
+• Microsoft Azure Blob Storage: tested against the emulator Azurite only, using the bare container address form, never a real cloud.
+
+• Google Cloud Storage: reading and listing tested against the emulator fake-gcs-server only.
+
+Writing to gs:// was not run against any emulator or cloud, so it is untested.
+
+• The abfss address form that names an account was tested only with a stand-in store.
+
+• macOS and Windows: untested.
+
+NOT BUILT
+
+• A service interface, libraries in other languages, in-toto or Open Badges export, and Extensible Markup Language (XML) report reading.
+
+• Signed release files and a list of software parts.
+
+KNOWN LIMITS
+
+• The tool proves what the files hold, not who wrote them or whether a learner-supplied report is true.
+
+• Identical files give identical results, so a result is not tied to a person.
+
+• There is no key revocation.
+
+• A submission changed while it is being listed and read is not specially guarded against, so grade a copy that the learner can no longer change.
+
+PRIOR-ART RECHECK
+
+The recheck in the Definition was done on 2026-12-24, the same day as this release, and the verdict stays PARTIAL.

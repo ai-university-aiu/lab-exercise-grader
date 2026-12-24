@@ -1,0 +1,69 @@
+Lab Exercise Grader: Signed, Execution-Free Competency Checks On Submitted Files, Version 0.1.0
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison)
+
+Founder: D. R. Dison (https://www.linkedin.com/in/d-r-dison)
+
+ABSTRACT
+
+A multiple-choice examination can be passed without building anything, and a portfolio of work is self-reported.
+
+This paper announces lab_exercise_grader version 0.1.0, a small command-line program and Rust library that checks a learner's submitted files against a rubric of named competencies without running them, binds the outcomes to a content hash of the files, and signs the result so that anyone with the public key can verify it offline.
+
+A competency is a named skill, a rubric lists competencies and their checks, and a content hash is a short code that changes when the data changes.
+
+THE PROBLEM
+
+An instructor or hiring manager wants to know what a learner produced, and wants to be able to pass that finding to someone else without it being quietly edited.
+
+RELATED WORK
+
+Otter-Grader is a free autograder that runs Python and notebook assignments, and its repository page mentions no signing or competencies.
+
+SkillAttest signs Ed25519 certificates, but for Artificial Intelligence agent skills rather than learners.
+
+The in-toto test-result statement records passed and failed test names and states that their meaning is agreed separately between producer and consumer.
+
+Among the searches and pages recorded in the Definition document, no free tool was found that does the job described here, which is a statement about that search and not a proof that none exists.
+
+HOW IT WORKS
+
+There are six check kinds: file present, file absent, file hash equal, text present, text absent, and a condition on a value inside a JavaScript Object Notation (JSON) file.
+
+None runs a program.
+
+A check may read the learner's submission or a results folder that the grader produced, for example with reports from the grader's own sealed-off run.
+
+Every file is read once, so the bytes checked are the bytes hashed.
+
+The result holds the rubric hash, the submission hash, and each outcome, and no time stamp, so grading the same files with the same key gives the same bytes.
+
+It is signed with Ed25519, a public-key signature scheme, over a fixed label and a canonical form with sorted keys.
+
+The verifier trusts only the public key it is given, never the key written in the file.
+
+WHAT WAS BUILT AND MEASURED
+
+On one Linux computer the default build ran 26 tests and all passed, and the build with all features ran 32 tests and all passed, with emulators standing in for the clouds.
+
+One generated submission of 1,000 files of 100,000 bytes each was graded in 0.70 seconds with 104,588 kibibytes of memory at peak, which is a single measurement and not a benchmark.
+
+The hashes and signatures of the example cases were checked independently with Python and OpenSSL.
+
+No study with learners, instructors or hiring managers was done.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not run code, judge design quality, issue formal credentials, or prove who wrote the files.
+
+A learner can write text that satisfies a text check without having the skill, and can invent report files, so strong evidence should come from the grader's own results folder.
+
+It has no key revocation.
+
+Writing to Google Cloud Storage is untested, no real cloud was contacted, and macOS and Windows are untested.
+
+AVAILABILITY
+
+The source is at https://github.com/ai-university-aiu/lab-exercise-grader under the Apache-2.0 licence.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).
