@@ -1,0 +1,21 @@
+6_Completion_v1.txt
+
+Repository: lab-exercise-grader - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code, no tests, no schemas and no paper exist at the time of this version.
+
+No platform has been tested.
+
+PLANNED RELEASE
+
+Version 0.1.0, licensed under Apache-2.0.
+
+WHAT COMPLETION WILL REQUIRE
+
+• Every Must requirement built and tested.
+
+• Test counts and platform coverage recorded as measured.

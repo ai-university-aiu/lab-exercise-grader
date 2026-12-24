@@ -1,0 +1,129 @@
+1_Definition_v1.txt
+
+Repository: lab-exercise-grader - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of lab_exercise_grader, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+lab_exercise_grader checks a learner's submitted files against a rubric of named competencies without ever running them, and writes a signed result that anyone can verify offline.
+
+A competency is a named skill, such as data_splitting.
+
+A rubric is a file that lists competencies and, for each, the checks that show it.
+
+A check is one fixed yes-or-no test on a file, so the same files always give the same answer.
+
+To sign means to attach a short code, made with a secret private key, that anyone holding the matching public key can test.
+
+THE AUDIENCE AND THE PROBLEM
+
+It serves learners, instructors and hiring managers.
+
+A multiple-choice exam can be passed without ever building a pipeline, and a portfolio of work is self-reported, so there is no open way to check what an engineer actually produced.
+
+WHAT IT IS
+
+• A command-line program and library written once in Rust.
+
+• A grader that reads files, evaluates the rubric, and records which competencies passed and failed together with a content hash of what was graded.
+
+A content hash is a short code computed from data, so that any change to the data changes the code.
+
+• A signer and verifier that use Ed25519, a public-key signature scheme.
+
+WHAT IT IS NOT
+
+• It never runs a submitted program, and never runs any command named in a rubric.
+
+• It is not a code autograder, because tools such as Otter-Grader already do that job.
+
+• It does not issue formal credentials.
+
+• It does not judge open-ended design questions.
+
+• It does not prove who wrote the submitted files.
+
+GUIDING PRINCIPLES
+
+• Nothing untrusted is ever executed.
+
+• The same input and key give byte-identical results.
+
+• A result never claims more than the files show, and it says whether its evidence came from the learner or from the grader.
+
+• When in doubt, refuse with a clear error instead of passing.
+
+SUCCESS MEASURES
+
+• Changing any byte of a signed result makes verification fail.
+
+• Changing any byte of a graded file makes verification against that folder fail.
+
+• Grading the same folder twice gives the same bytes.
+
+BOLD DECISIONS AND REJECTED ALTERNATIVES
+
+• No command execution: the proposal allowed shell command checks, but running them beside untrusted files was rejected as unsafe.
+
+Instead, the grader may run its own tools in its own sandbox, save their reports in a results folder, and let the rubric check those reports.
+
+A sandbox is a sealed-off computer space where a program cannot harm anything outside it.
+
+• Standard key files: keys made by OpenSSL are read, and a new key format was rejected.
+
+• Own signed document: the in-toto test-result statement was considered, but it has no competency field.
+
+THE CONCEPTUAL OWNER
+
+D. R. Dison.
+
+PRIOR-ART RECORD
+
+A prior-art record lists what was searched for and read, to show that the tool does not repeat existing work.
+
+The proposal stage ran seven searches and opened six pages, naming Otter-Grader, nbgrader, the CommonGrader specification and the Internet-Draft draft-gruszka-signed-evaluation-receipts.
+
+The recheck of 2026-12-24 ran these five searches.
+
+• open source command line tool grade artifact against competency rubric and emit signed verifiable result Ed25519
+
+• autograder digitally signed grade report tamper-proof open source CLI
+
+• issue Open Badges 3.0 verifiable credential automatically from CI test results competency github action open source
+
+• in-toto test result attestation student assignment skills verification hands-on lab checker rubric YAML signed
+
+• GitHub Classroom alternative autograding check files and JUnit results, skills assessment tool competency-based grading YAML rubric open source 2026
+
+The recheck opened these pages.
+
+• https://pypi.org/project/skillattest/ - Apache-2.0, version 0.11.2 of 2026-12-19, signs Ed25519 certificates, but it grades Artificial Intelligence agent skill folders for safety and does not grade learners by competency.
+
+• https://github.com/ucbds-infra/otter-grader - BSD-3-Clause autograder, with no signing, competencies or credentials on the page, and no release date shown.
+
+• https://github.com/Sreenivas-Sadhu-Prabhakara/verifiable-cert-issuer - MIT, signs a grade that a person types in, and grades nothing.
+
+• https://github.com/in-toto/attestation/blob/main/spec/predicates/test-result.md - a format for test results, with no rubric or competency mapping, and it runs no checks.
+
+Classroom 50, Pawtograder and Classmoji were seen in search results only, so claims about them are UNVERIFIED.
+
+VERDICT: PARTIAL.
+
+THE EXACT GAP
+
+No free tool found checks a learner's submitted files against a named-competency rubric without running the learner's code and emits a result, bound to a content hash of those files, that is signed and verifiable offline.
+
+DEFINITION REFLECTION
+
+The bet is that file checks, including checks of reports from other tools, can say something useful about skill.
+
+The concept is wrong if instructors find that only running code can do that.
+
+The biggest risk named in the proposal is that an autograder plus a small signer covers most of the job, and the thinness of this tool is the answer to that risk.
+
+CHANGE LOG
+
+• 2026-12-24: Version one.

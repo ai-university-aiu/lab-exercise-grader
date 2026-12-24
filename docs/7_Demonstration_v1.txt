@@ -1,0 +1,35 @@
+7_Demonstration_v1.txt
+
+Repository: lab-exercise-grader - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This is a plan, and nothing has been demonstrated yet.
+
+THE STORY
+
+An instructor writes a rubric for a small data splitting exercise, with two competencies.
+
+A learner hands in a folder, and the instructor grades it without running any of it.
+
+The instructor hands the signed result to a hiring manager, who checks it with the public key.
+
+THE STEPS
+
+• Make a key pair with OpenSSL.
+
+• List the rubric.
+
+• Grade a complete folder and see exit code 0.
+
+• Verify the result and see exit code 0.
+
+• Change one number in the result and see verification fail with exit code 1.
+
+• Change one byte in the folder and see verification with --submission fail.
+
+WHAT IT PROVES AND DOES NOT PROVE
+
+It proves that these files met these checks and that the holder of this key said so.
+
+It does not prove who wrote the files.

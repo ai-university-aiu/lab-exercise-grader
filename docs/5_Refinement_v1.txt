@@ -1,0 +1,39 @@
+5_Refinement_v1.txt
+
+Repository: lab-exercise-grader - Version 1 - 2026-12-24
+
+REFINEMENT
+
+This is the plan for test-driven development, which means writing a test that fails first and then the code that makes it pass.
+
+TESTS
+
+• London School (testing with stand-ins): the storage adapter is faked to check which files are read and written and in what order.
+
+• Chicago School (testing real results): real folders, keys and signatures.
+
+• Property tests (many random inputs): any one-byte change to a signed result or graded file is detected.
+
+• Conformance cases: fixed inputs with exact expected bytes.
+
+RISKS
+
+• A shared public rubric can be gamed, so hidden checks exist, but a learner can still write text that satisfies a text check without the skill.
+
+• Learner-supplied report files can be invented, so rubrics should take strong evidence from the results source.
+
+• A stolen private key forges results, and there is no revocation list.
+
+• Identical files from two learners give identical results.
+
+• Hidden check names and outcomes are visible, so names should not give the answer away.
+
+GATE CHECKLIST
+
+• All tests pass in default and all-feature builds.
+
+• The Rust lint tool clippy reports no warnings.
+
+• Every code line has a comment with a Purpose clause.
+
+• The Definition is re-read and confirmed or changed through its change log.

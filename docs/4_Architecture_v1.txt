@@ -1,0 +1,65 @@
+4_Architecture_v1.txt
+
+Repository: lab-exercise-grader - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+One Rust crate (a package of code) holds a library and a thin program.
+
+MODULES
+
+Each module hides one decision.
+
+• error_model: error kinds and exit codes.
+
+• strict_json: refusing repeated keys and writing the canonical form.
+
+• rubric: the rubric format.
+
+• storage_adapter: the only door to files, with the local implementation.
+
+• cloud_storage: the optional adapter for the three clouds.
+
+• submission: snapshot, limits and content hash.
+
+• grading: the check kinds and the result record.
+
+• signing: key files, signatures and fingerprints.
+
+• command_line: the three commands.
+
+THE BOUNDARY
+
+storage_adapter is a trait, which is Rust's word for an agreed set of functions that different parts can supply.
+
+It lists, reads, writes and locates, so tests can replace it and clouds can be added without touching the core.
+
+TECHNOLOGY CHOICES
+
+• clap reads the command line.
+
+• serde and serde_json read and write JSON.
+
+• sha2 computes SHA-256.
+
+• ed25519-dalek signs and verifies with strict verification, and reads OpenSSL key files.
+
+• object_store, only with the feature cloud_storage, reaches the three clouds.
+
+DATA MODELS
+
+The JSON schemas in the schemas folder describe the rubric, the result, the verification report, the listing and the error response.
+
+TRUST BOUNDARIES
+
+The submission is untrusted, so it is only read, never executed, within limits, and links are refused.
+
+The rubric and private key belong to the instructor.
+
+The results folder is trusted only as much as the person who produced it.
+
+The public key is the verifier's own trust anchor, meaning the one thing accepted without further proof.
+
+DEPLOYMENT
+
+The program is one file that runs on a laptop, a server, a container or a cloud virtual machine.
